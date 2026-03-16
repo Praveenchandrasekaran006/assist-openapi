@@ -1,0 +1,1307 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Zoho Assist API Integration",
+    "version": "1.0.0",
+    "description": "**Documentation**: [https://www.zoho.com/assist/api/introduction.html](https://www.zoho.com/assist/api/introduction.html)"
+  },
+  "servers": [
+    {
+      "url": "{{server_url}}"
+    },
+    {
+      "url": "{{accounts_url}}"
+    },
+    {
+      "url": "https://assistinteg.localzoho.com"
+    },
+    {
+      "url": "https://assistqa2.localzoho.com"
+    },
+    {
+      "url": "https://assist.zoho.com"
+    },
+    {
+      "url": "https://assistmobile1.localzoho.com"
+    }
+  ],
+  "paths": {
+    "/oauth/v2/token": {
+      "post": {
+        "summary": "Generate Access token for Self client auth code",
+        "parameters": [
+          {
+            "name": "grant_type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "authorization_code"
+          },
+          {
+            "name": "client_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{client_id}}"
+          },
+          {
+            "name": "client_secret",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{client_secret}}"
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{authorization_code}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "OAuth APIs"
+        ]
+      }
+    },
+    "/oauth/v2/token/revoke": {
+      "post": {
+        "summary": "Revoke Refresh token",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{refresh_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "OAuth APIs"
+        ]
+      }
+    },
+    "/api/v2/user": {
+      "get": {
+        "summary": "Get User Info",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/api/v2/session": {
+      "post": {
+        "summary": "Create a session",
+        "parameters": [
+          {
+            "name": "customer_email",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{customer_email}}"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{session_type}}"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Session"
+        ]
+      }
+    },
+    "/api/v2/session/schedule": {
+      "post": {
+        "summary": "Schedule Session",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Session"
+        ]
+      }
+    },
+    "/api/v2/unattended/{resource_id}/connect": {
+      "post": {
+        "summary": "URS Session Creation",
+        "parameters": [
+          {
+            "name": "department_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{department_Id}}"
+          },
+          {
+            "name": "osName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Window"
+          },
+          {
+            "name": "user_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{user_id}}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "URS Session Creation",
+            "headers": {
+              "Server": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ZGS"
+              },
+              "Date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Thu, 16 Nov 2023 14:02:49 GMT"
+              },
+              "Content-Length": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": "434"
+              },
+              "Connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": "1"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "private,no-cache,no-store,max-age=0,must-revalidate"
+              },
+              "Pragma": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache"
+              },
+              "Expires": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ALLOW-FROM https://serviceplus.localzoho.com"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=63072000"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "representation": {
+                      "type": "object",
+                      "properties": {
+                        "session_key": {
+                          "type": "string",
+                          "format": "utc-millisec"
+                        },
+                        "authkey": {
+                          "type": "string"
+                        },
+                        "authtype": {
+                          "type": "string",
+                          "format": "utc-millisec"
+                        },
+                        "viewerid": {
+                          "type": "string",
+                          "format": "utc-millisec"
+                        },
+                        "is_user_present": {
+                          "type": "boolean"
+                        },
+                        "technician_uri": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    "resource_type": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "representation": {
+                    "session_key": "743409841",
+                    "authkey": "rMZPMStx5C62D15mHQNMp43Af3Ih4tgJ6E8DAqhqTzg",
+                    "authtype": "0",
+                    "viewerid": "-1",
+                    "is_user_present": true,
+                    "technician_uri": "https://assistinteg.localzoho.com/urs-session-connect?key=743409841&device_id=42031000000007016&department_id=42031000000000759&x-com-zoho-assist-orgid=80619287&isCanvasSupported=true&viewer=html"
+                  },
+                  "resource_type": "/api/v2/unattended/42031000000007016/connect"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Session"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "resource_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "{{resource_id}}"
+        }
+      ]
+    },
+    "/api/v2/devices": {
+      "get": {
+        "summary": "Get Unattended Computer",
+        "parameters": [
+          {
+            "name": "x-com-zoho-assist-department-id",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{department_id}}"
+          },
+          {
+            "name": "source",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "request source"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Computers"
+        ]
+      }
+    },
+    "/api/v2/devices/{resource_id}": {
+      "get": {
+        "summary": "Get Device Details",
+        "parameters": [
+          {
+            "name": "x-com-zoho-assist-department-id",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{department_id}}"
+          },
+          {
+            "name": "source",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "request source"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Computers"
+        ]
+      },
+      "parameters": [
+        {
+          "name": "resource_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "{{resource_id}}"
+        }
+      ],
+      "put": {
+        "summary": "Update Unattended Computer",
+        "parameters": [
+          {
+            "name": "x-com-zoho-assist-department-id",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{department_id}}"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Computers"
+        ]
+      },
+      "delete": {
+        "summary": "Delete Unattended Computer",
+        "parameters": [
+          {
+            "name": "x-com-zoho-assist-department-id",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{department_id}}"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Computers"
+        ]
+      }
+    },
+    "/api/v2/unattended_computer/group": {
+      "get": {
+        "summary": "Get Unattended Group",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "5359group - 41"
+          },
+          {
+            "name": "department_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "275000000000759"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken 1000.bfcdd41422bb784c4ebe1fa4288fae5d.46d7743984fbbea28f8e31dedc24f098"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Groups"
+        ]
+      },
+      "post": {
+        "summary": "Create Unattended Groups",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken 1000.ba2c693adaf2d933807cd9466ac9c3d5.201ee5aacaddbb4c18cc717e8200274a"
+          },
+          {
+            "name": "x-com-zoho-assist-orgid",
+            "in": "header",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "65204036"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Groups"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\n    \"group_name\": \"New group 21\",\n    \"description\": \"Test desc11\",\n    // \"computer_list\": [],\n    \"department_id\": \"3109000000000759\"\n}"
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update Unattended Group",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken 1000.3caa41d7bd73f1da044b7d0e045155db.0e3d46d53518cdb1e28be0f2ac8ee27c"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Update Unattended Group",
+            "headers": {
+              "Server": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ZGS"
+              },
+              "Date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Mon, 17 Mar 2025 12:30:13 GMT"
+              },
+              "Content-Length": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": "59"
+              },
+              "Connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "attachment"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "private,no-cache,no-store,max-age=0,must-revalidate"
+              },
+              "Pragma": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache"
+              },
+              "Expires": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ALLOW-FROM https://serviceplus.localzoho.com"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=63072000"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "representation": {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "resource_type": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "representation": {
+                    "success": true
+                  },
+                  "resource_type": "group"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Groups"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\n    \"id\": \"84649000000183001\",\n    // \"id\": \"3123123123123\",\n    \"description\": \"Test praveen grp description 1232\",\n    // \"name\": \"Praveen test grp22011\",\n    // \"addedlist\": [\n    //     \"46723000000024001\"\n    // ],\n    // \"removedlist\": [\n    //     \"\"\n    // ],\n    \"department_id\": \"84649000000000759\"\n}"
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Unattended Group",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Groups"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "group_list": {
+                    "type": "string"
+                  },
+                  "department_id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "group_list": "{{list_of_group_ids_to_be_deleted}}",
+                "department_id": "{{department_id}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/reports": {
+      "get": {
+        "summary": "Get Session Reports",
+        "parameters": [
+          {
+            "name": "index",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{index}}"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{count}}"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{reports_type}}"
+          },
+          {
+            "name": "fromdate",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{fromdate}}"
+          },
+          {
+            "name": "todate",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{todate}}"
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{{customer_email}}"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken {{access_token}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v2/role": {
+      "get": {
+        "summary": "Get Roles",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken 1000.2e43c8b11953c687efbd55ebf889604f.664e2c64f521aba4a6740f5e9b8ed739"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "New Request",
+            "headers": {
+              "Server": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ZGS"
+              },
+              "Date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Wed, 11 Feb 2026 13:58:41 GMT"
+              },
+              "Transfer-Encoding": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "chunked"
+              },
+              "Connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ZMEET_CSRF_TOKEN=4e229d95-35d8-4cda-bda1-67d2f286f93c;path=/;SameSite=None;Secure;priority=high"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "attachment"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "private,no-cache,no-store,max-age=0,must-revalidate"
+              },
+              "Pragma": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache"
+              },
+              "Expires": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ALLOW-FROM https://prezohoweb.zoho.com"
+              },
+              "vary": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "accept-encoding"
+              },
+              "Content-Encoding": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "gzip"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=63072000"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Role"
+        ]
+      }
+    },
+    "/api/v2/users/accepted": {
+      "put": {
+        "summary": "Update user role /dept /grp",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "deprecated": false,
+            "schema": {},
+            "example": "Zoho-oauthtoken 1000.2e43c8b11953c687efbd55ebf889604f.664e2c64f521aba4a6740f5e9b8ed739"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "New Request",
+            "headers": {
+              "Server": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ZGS"
+              },
+              "Date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Wed, 11 Feb 2026 14:03:38 GMT"
+              },
+              "Content-Length": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": "81"
+              },
+              "Connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "private,no-cache,no-store,max-age=0,must-revalidate"
+              },
+              "Pragma": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache"
+              },
+              "Expires": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ALLOW-FROM https://prezohoweb.zoho.com"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=63072000"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Role"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "integer"
+                  },
+                  "role_id": {
+                    "type": "integer"
+                  },
+                  "added_departments": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "removed_departments": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "user_id": 118288742,
+                "role_id": 142064000000000940,
+                "added_departments": [
+                  142064000000072000
+                ],
+                "removed_departments": [
+                  142064000000078000
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/users/detail": {
+      "post": {
+        "summary": "Fetch User details",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "deprecated": false,
+            "schema": {},
+            "example": "Zoho-oauthtoken 1000.2e43c8b11953c687efbd55ebf889604f.664e2c64f521aba4a6740f5e9b8ed739"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fetch User details",
+            "headers": {
+              "Server": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ZGS"
+              },
+              "Date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Mon, 16 Feb 2026 07:47:56 GMT"
+              },
+              "Transfer-Encoding": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "chunked"
+              },
+              "Connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "private,no-cache,no-store,max-age=0,must-revalidate"
+              },
+              "Pragma": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache"
+              },
+              "Expires": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ALLOW-FROM https://serviceplus.zoho.com"
+              },
+              "vary": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "accept-encoding"
+              },
+              "Content-Encoding": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "gzip"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=63072000"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Role"
+        ]
+      }
+    },
+    "/api/v2/users": {
+      "post": {
+        "summary": "Invite User to org",
+        "parameters": [
+          {
+            "name": "is_csv_mode",
+            "in": "query",
+            "required": false,
+            "deprecated": false,
+            "schema": {},
+            "example": "true"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Zoho-oauthtoken 1000.132408369cef90c651abe601784ec65b.17b5250fc351a6f992c231b19d5a7762"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "New Request",
+            "headers": {
+              "Server": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ZGS"
+              },
+              "Date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Thu, 12 Feb 2026 05:44:53 GMT"
+              },
+              "Content-Length": {
+                "schema": {
+                  "type": "integer"
+                },
+                "example": "195"
+              },
+              "Connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "private,no-cache,no-store,max-age=0,must-revalidate"
+              },
+              "Pragma": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache"
+              },
+              "Expires": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "ALLOW-FROM https://prezohoweb.zoho.com"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=63072000"
+              }
+            }
+          }
+        },
+        "tags": [
+          "Role"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    },
+                    "role_id": {
+                      "type": "integer"
+                    },
+                    "departments": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "example": [
+                {
+                  "email": "praveen.css+testtfa4@zohotest.com",
+                  "role_id": 142064000000000940,
+                  "departments": [
+                    142064000000000750
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/users/accepted/65203869": {
+      "delete": {
+        "summary": "Delete accepted users",
+        "parameters": [
+          {
+            "name": "is_csv_mode",
+            "in": "query",
+            "required": false,
+            "deprecated": false,
+            "schema": {},
+            "example": "true"
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "deprecated": false,
+            "schema": {},
+            "example": "Zoho-oauthtoken 1000.0d60d8e810278432ebe6d4c60c96a9b2.ce9cae9faf3db6369cfd77f652681070"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Role"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
